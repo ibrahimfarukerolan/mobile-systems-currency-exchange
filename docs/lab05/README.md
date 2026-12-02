@@ -1,22 +1,22 @@
-\# Lab 05 – Web Service and Database Foundation
+﻿# Lab 05 â€“ Web Service and Database Foundation
 
 
 
-\## Project Information
+## Project Information
 
 
 
-\- Project: Mobile Currency Exchange System
+- Project: Mobile Currency Exchange System
 
-\- Course: Networking Issues in Mobile Systems
+- Course: Networking Issues in Mobile Systems
 
-\- Laboratory: Lab 05
+- Laboratory: Lab 05
 
-\- Date: 02 December 2026
+- Date: 02 December 2026
 
 
 
-\## 1. Objective
+## 1. Objective
 
 
 
@@ -34,7 +34,7 @@ validation, password hashing and structured error responses.
 
 
 
-\## 2. Technologies
+## 2. Technologies
 
 
 
@@ -64,7 +64,7 @@ validation, password hashing and structured error responses.
 
 
 
-\## 3. System Architecture
+## 3. System Architecture
 
 
 
@@ -72,17 +72,17 @@ validation, password hashing and structured error responses.
 
 flowchart TD
 
-&#x20;   A\[API Test Client] --> B\[REST Controller]
+&#x20;   A[API Test Client] --> B[REST Controller]
 
-&#x20;   B --> C\[Service Layer]
+&#x20;   B --> C[Service Layer]
 
-&#x20;   C --> D\[JPA Repository]
+&#x20;   C --> D[JPA Repository]
 
-&#x20;   D --> E\[(PostgreSQL)]
+&#x20;   D --> E[(PostgreSQL)]
 
-&#x20;   C --> F\[BCrypt Password Encoder]
+&#x20;   C --> F[BCrypt Password Encoder]
 
-&#x20;   B --> G\[Global Exception Handler]
+&#x20;   B --> G[Global Exception Handler]
 
 ```
 
@@ -92,27 +92,27 @@ The backend follows a layered architecture.
 
 
 
-\- Controller: Handles HTTP requests.
+- Controller: Handles HTTP requests.
 
-\- Service: Implements business logic.
+- Service: Implements business logic.
 
-\- Repository: Performs database operations.
+- Repository: Performs database operations.
 
-\- Entity: Represents database tables.
+- Entity: Represents database tables.
 
-\- DTO: Transfers and validates request and response data.
+- DTO: Transfers and validates request and response data.
 
-\- Exception Handler: Returns structured error messages.
+- Exception Handler: Returns structured error messages.
 
-\- Configuration: Configures the password encoder.
-
-
-
-\## 4. Database Foundation
+- Configuration: Configures the password encoder.
 
 
 
-Database name: `currency\_exchange`
+## 4. Database Foundation
+
+
+
+Database name: `currency_exchange`
 
 
 
@@ -126,7 +126,7 @@ Test data is inserted using `data.sql`.
 
 
 
-\### Implemented Tables
+### Implemented Tables
 
 
 
@@ -138,7 +138,7 @@ Test data is inserted using `data.sql`.
 
 | wallets | Provides the foundation for user wallets |
 
-| exchange\_rates | Stores currency exchange rates |
+| exchange_rates | Stores currency exchange rates |
 
 
 
@@ -152,15 +152,15 @@ erDiagram
 
 &#x20;   USERS {
 
-&#x20;       UUID user\_id PK
+&#x20;       UUID user_id PK
 
 &#x20;       VARCHAR email UK
 
-&#x20;       VARCHAR password\_hash
+&#x20;       VARCHAR password_hash
 
-&#x20;       VARCHAR full\_name
+&#x20;       VARCHAR full_name
 
-&#x20;       TIMESTAMP created\_at
+&#x20;       TIMESTAMP created_at
 
 &#x20;   }
 
@@ -168,29 +168,29 @@ erDiagram
 
 &#x20;   WALLETS {
 
-&#x20;       UUID wallet\_id PK
+&#x20;       UUID wallet_id PK
 
-&#x20;       UUID user\_id FK
+&#x20;       UUID user_id FK
 
-&#x20;       TIMESTAMP created\_at
+&#x20;       TIMESTAMP created_at
 
 &#x20;   }
 
 
 
-&#x20;   EXCHANGE\_RATES {
+&#x20;   EXCHANGE_RATES {
 
-&#x20;       UUID rate\_id PK
+&#x20;       UUID rate_id PK
 
-&#x20;       VARCHAR base\_currency
+&#x20;       VARCHAR base_currency
 
-&#x20;       VARCHAR target\_currency
+&#x20;       VARCHAR target_currency
 
 &#x20;       DECIMAL rate
 
-&#x20;       DATE effective\_date
+&#x20;       DATE effective_date
 
-&#x20;       TIMESTAMP fetched\_at
+&#x20;       TIMESTAMP fetched_at
 
 &#x20;   }
 
@@ -198,7 +198,7 @@ erDiagram
 
 
 
-\### Simulated Exchange Rates
+### Simulated Exchange Rates
 
 
 
@@ -224,25 +224,25 @@ live market exchange rates.
 
 
 
-\## 5. Startup Instructions
+## 5. Startup Instructions
 
 
 
-\### Prerequisites
+### Prerequisites
 
 
 
-\- Java 21
+- Java 21
 
-\- PostgreSQL 17
+- PostgreSQL 17
 
-\- Git
+- Git
 
-\- Internet connection for Maven dependencies
+- Internet connection for Maven dependencies
 
 
 
-\### Step 1: Clone the Repository
+### Step 1: Clone the Repository
 
 
 
@@ -256,7 +256,7 @@ cd mobile-systems-currency-exchange/backend
 
 
 
-\### Step 2: Create the Database
+### Step 2: Create the Database
 
 
 
@@ -266,7 +266,7 @@ Connect to PostgreSQL using pgAdmin or psql and execute:
 
 ```sql
 
-CREATE DATABASE currency\_exchange;
+CREATE DATABASE currency_exchange;
 
 ```
 
@@ -276,7 +276,7 @@ The database must be available on localhost port 5432.
 
 
 
-\### Step 3: Configure Environment Variables
+### Step 3: Configure Environment Variables
 
 
 
@@ -286,9 +286,9 @@ Windows PowerShell:
 
 ```powershell
 
-$env:DB\_USERNAME = "postgres"
+$env:DB_USERNAME = "postgres"
 
-$env:DB\_PASSWORD = "YOUR\_LOCAL\_DATABASE\_PASSWORD"
+$env:DB_PASSWORD = "YOUR_LOCAL_DATABASE_PASSWORD"
 
 ```
 
@@ -298,7 +298,7 @@ Replace the placeholder with your local PostgreSQL password.
 
 
 
-\### Step 4: Start the Backend
+### Step 4: Start the Backend
 
 
 
@@ -324,7 +324,7 @@ initialized automatically.
 
 
 
-\## 6. API Endpoints
+## 6. API Endpoints
 
 
 
@@ -338,7 +338,7 @@ initialized automatically.
 
 
 
-\### 6.1 Read Operation
+### 6.1 Read Operation
 
 
 
@@ -372,7 +372,7 @@ the PostgreSQL database using Spring Data JPA.
 
 
 
-\### 6.2 Write Operation
+### 6.2 Write Operation
 
 
 
@@ -466,7 +466,7 @@ registration test on an existing database.
 
 
 
-\## 7. Input Validation
+## 7. Input Validation
 
 
 
@@ -482,7 +482,7 @@ performing database operations.
 
 | Email | Required, valid format, maximum 255 characters |
 
-| Password | Required, 8–72 characters, maximum 72 UTF-8 bytes |
+| Password | Required, 8â€“72 characters, maximum 72 UTF-8 bytes |
 
 | Full name | Required, maximum 150 characters |
 
@@ -498,7 +498,7 @@ The database also has a UNIQUE constraint on email.
 
 
 
-\## 8. Error Handling
+## 8. Error Handling
 
 
 
@@ -508,7 +508,7 @@ responses that a mobile client can interpret.
 
 
 
-\### Invalid Input
+### Invalid Input
 
 
 
@@ -540,7 +540,7 @@ HTTP status: 400 Bad Request
 
 
 
-\### Duplicate Email
+### Duplicate Email
 
 
 
@@ -568,23 +568,23 @@ Malformed JSON requests are also handled with a
 
 
 
-\## 9. Security Controls
+## 9. Security Controls
 
 
 
-\- Database credentials are supplied through environment variables.
+- Database credentials are supplied through environment variables.
 
-\- Real database passwords are not stored in application.properties.
+- Real database passwords are not stored in application.properties.
 
-\- Passwords are hashed using BCrypt before database storage.
+- Passwords are hashed using BCrypt before database storage.
 
-\- Password hashes are not included in registration responses.
+- Password hashes are not included in registration responses.
 
-\- Duplicate email addresses are prevented.
+- Duplicate email addresses are prevented.
 
-\- Input validation is performed at the API boundary.
+- Input validation is performed at the API boundary.
 
-\- Local secret files and build directories are excluded by .gitignore.
+- Local secret files and build directories are excluded by .gitignore.
 
 
 
@@ -594,7 +594,7 @@ testing and is not a production-ready authentication system.
 
 
 
-\## 10. Test Results
+## 10. Test Results
 
 
 
@@ -618,7 +618,7 @@ testing and is not a production-ready authentication system.
 
 
 
-\### Database Verification
+### Database Verification
 
 
 
@@ -626,17 +626,17 @@ testing and is not a production-ready authentication system.
 
 SELECT
 
-&#x20;   user\_id,
+&#x20;   user_id,
 
 &#x20;   email,
 
-&#x20;   full\_name,
+&#x20;   full_name,
 
-&#x20;   LEFT(password\_hash, 7) AS hash\_prefix,
+&#x20;   LEFT(password_hash, 7) AS hash_prefix,
 
-&#x20;   LENGTH(password\_hash) AS hash\_length,
+&#x20;   LENGTH(password_hash) AS hash_length,
 
-&#x20;   created\_at
+&#x20;   created_at
 
 FROM users;
 
@@ -662,67 +662,67 @@ registration and duplicate registration tests.
 
 
 
-\## 11. Evidence
+## 11. Evidence
 
 
 
-\### 11.1 Backend and Database Connection
+### 11.1 Backend and Database Connection
 
 
 
-!\[Backend connection](screenshots/01\_backend\_database\_connection.png)
+![Backend connection](screenshots/01_backend_database_connection.png)
 
 
 
-\### 11.2 Simulated Database Records
+### 11.2 Simulated Database Records
 
 
 
-!\[Database records](screenshots/02\_database\_seed\_data.png)
+![Database records](screenshots/02_database_seed_data.png)
 
 
 
-\### 11.3 Successful Read Operation
+### 11.3 Successful Read Operation
 
 
 
-!\[GET exchange rates](screenshots/03\_get\_exchange\_rates.png)
+![GET exchange rates](screenshots/03_get_exchange_rates.png)
 
 
 
-\### 11.4 Successful Write Operation
+### 11.4 Successful Write Operation
 
 
 
-!\[User registration](screenshots/04\_successful\_user\_registration.png)
+![User registration](screenshots/04_successful_user_registration.png)
 
 
 
-\### 11.5 Input Validation
+### 11.5 Input Validation
 
 
 
-!\[Input validation](screenshots/05\_input\_validation.png)
+![Input validation](screenshots/05_input_validation.png)
 
 
 
-\### 11.6 Duplicate Email Prevention
+### 11.6 Duplicate Email Prevention
 
 
 
-!\[Duplicate email](screenshots/06\_duplicate\_email\_test.png)
+![Duplicate email](screenshots/06_duplicate_email_test.png)
 
 
 
-\### 11.7 Database and Password Hash Verification
+### 11.7 Database and Password Hash Verification
 
 
 
-!\[Database verification](screenshots/07\_database\_user\_verification.png)
+![Database verification](screenshots/07_database_user_verification.png)
 
 
 
-\## 12. Design Changes Since M1
+## 12. Design Changes Since M1
 
 
 
@@ -769,5 +769,23 @@ and test evidence are available in the shared
 GitHub repository.
 
 [Lab 05 Implementation Commit](https://github.com/ibrahimfarukerolan/mobile-systems-currency-exchange/commit/1a969cb)
+
+
+## 14. Conclusion
+
+The web service and database foundation was implemented
+and tested successfully.
+
+The application retrieves stored exchange rates and
+commits valid user registration data to PostgreSQL.
+
+Invalid input and duplicate registrations are rejected
+with structured HTTP error responses.
+
+Database credentials are managed using environment
+variables, and user passwords are stored as BCrypt hashes.
+
+The implementation provides a foundation for future
+mobile client integration and currency exchange operations.
 
 
