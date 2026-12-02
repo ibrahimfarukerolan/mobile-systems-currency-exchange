@@ -758,55 +758,16 @@ integration will be implemented in later stages.
 
 
 
-\## 13. Git Revision
+## 13. Git Revision
 
+- Branch: main
+- M1 baseline revision: 1df00f3
+- Lab 05 implementation revision: 1a969cb
 
+The Lab 05 backend implementation, documentation
+and test evidence are available in the shared
+GitHub repository.
 
-\- Branch: main
-
-\- M1 baseline revision: 1df00f3
-
-\- Lab 05 implementation revision: Pending commit
-
-
-
-The final implementation revision will be recorded
-
-after the Git commit is created.
-
-
-
-\## 14. Conclusion
-
-
-
-The web service and database foundation was implemented
-
-and tested successfully.
-
-
-
-The application retrieves stored exchange rates and
-
-commits valid user registration data to PostgreSQL.
-
-
-
-Invalid input and duplicate registrations are rejected
-
-with structured HTTP error responses.
-
-
-
-Database credentials are managed using environment
-
-variables, and user passwords are stored as BCrypt hashes.
-
-
-
-The implementation provides a foundation for future
-
-mobile client integration and currency exchange operations.
-
+[Lab 05 Implementation Commit](https://github.com/ibrahimfarukerolan/mobile-systems-currency-exchange/commit/1a969cb)
 
 
