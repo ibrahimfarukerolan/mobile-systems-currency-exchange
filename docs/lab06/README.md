@@ -189,7 +189,7 @@ Lab 05 demonstrated these endpoints with PowerShell. Lab 06 adds the Android scr
 - M1 baseline: `1df00f3`
 - Lab 05 backend: `1a969cb`
 - Lab 05 documentation: `f2a6c05`
-- Lab 06: revision pending until the implementation is committed.
+- Lab 06 implementation: `c387e85`
 
 ## Conclusion
 
